@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyptian Fractions & Reptend Primes</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.5em;
+        }
+        
+        .formula-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+        }
+        
+        .calculator {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        input[type="number"] {
+            width: 150px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            margin: 10px 10px 10px 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .result-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .example-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+        }
+        
+        .fraction-visual {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .fraction-bar {
+            height: 40px;
+            background: #667eea;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            padding: 0 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📜 Egyptian Fractions & Reptend Primes</h1>
+            <p class="subtitle">Ancient Number Representations Meet Modern Number Theory</p>
+        </header>
+        
+        <div class="content">
+            <!-- Introduction -->
+            <div class="section">
+                <h2>What are Egyptian Fractions?</h2>
+                <p>The ancient Egyptians represented fractions as sums of distinct unit fractions (fractions with numerator 1). For example:</p>
+                
+                <div class="formula-box">
+                    3/5 = 1/2 + 1/10<br>
+                    2/3 = 1/2 + 1/6<br>
+                    5/6 = 1/2 + 1/3
+                </div>
+                
+                <p>This system appears in the famous Rhind Mathematical Papyrus (c. 1650 BCE) and was used for over 3000 years!</p>
+            </div>
+            
+            <!-- Basic Calculator -->
+            <div class="section">
+                <h2>Egyptian Fraction Calculator</h2>
+                <p>Convert any fraction to its Egyptian representation using the greedy algorithm:</p>
+                
+                <div class="calculator">
+                    <h4>Greedy Algorithm (Fibonacci-Sylvester)</h4>
+                    <label for="egyptNum">Numerator: </label>
+                    <input type="number" id="egyptNum" value="3" min="1">
+                    <label for="egyptDenom">Denominator: </label>
+                    <input type="number" id="egyptDenom" value="7" min="2">
+                    <button onclick="calculateBasicEgyptian()">Calculate</button>
+                    <div id="basicResult"></div>
+                </div>
+                
+                <div class="info-box">
+                    <strong>How the Greedy Algorithm Works:</strong><br>
+                    1. Find the largest unit fraction ≤ the remaining fraction<br>
+                    2. Subtract it from the remaining fraction<br>
+                    3. Repeat until the remainder is zero
+                </div>
+            </div>
+            
+            <!-- Prime Denominators -->
+            <div class="section">
+                <h2>Egyptian Fractions with Prime Denominators</h2>
+                <p>When the denominator is prime, interesting patterns emerge. Let's explore!</p>
+                
+                <div class="calculator">
+                    <h4>Explore Prime Denominators</h4>
+                    <label for="primeNum">Numerator: </label>
+                    <input type="number" id="primeNum" value="2" min="1">
+                    <label for="primeDenom">Prime Denominator: </label>
+                    <input type="number" id="primeDenom" value="7" min="2">
+                    <button onclick="explorePrimeEgyptian()">Analyze</button>
+                    <div id="primeResult"></div>
+                </div>
+                
+                <h3>Classic Examples with Small Primes</h3>
+                <div class="example-grid">
+                    <div class="example-card">
+                        <h4>Prime = 7</h4>
+                        <p>2/7 = 1/4 + 1/28</p>
+                        <p>3/7 = 1/3 + 1/11 + 1/231</p>
+                        <p>4/7 = 1/2 + 1/14</p>
+                        <p>5/7 = 1/2 + 1/5 + 1/70</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Prime = 11</h4>
+                        <p>2/11 = 1/6 + 1/66</p>
+                        <p>3/11 = 1/4 + 1/44</p>
+                        <p>5/11 = 1/3 + 1/8 + 1/264</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Prime = 13</h4>
+                        <p>2/13 = 1/7 + 1/91</p>
+                        <p>3/13 = 1/5 + 1/65</p>
+                        <p>5/13 = 1/3 + 1/30 + 1/130</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reptend Connection -->
+            <div class="section">
+                <h2>Connection to Reptend Primes</h2>
+                <p>Reptend primes have maximum-length decimal cycles. How does this relate to Egyptian fractions?</p>
+                
+                <div class="calculator">
+                    <h4>Reptend Prime Analysis</h4>
+                    <label for="reptendNum">Numerator: </label>
+                    <input type="number" id="reptendNum" value="3" min="1">
+                    <label for="reptendPrime">Prime: </label>
+                    <input type="number" id="reptendPrime" value="7" min="2">
+                    <button onclick="analyzeReptendConnection()">Analyze Connection</button>
+                    <div id="reptendResult"></div>
+                </div>
+                
+                <div class="info-box">
+                    <strong>Key Insight:</strong> For reptend primes, the decimal expansion has maximum length p-1. 
+                    The Egyptian fraction decomposition provides an alternative representation that can reveal 
+                    patterns in how the fraction relates to powers of the prime.
+                </div>
+            </div>
+            
+            <!-- Alternative Representations -->
+            <div class="section">
+                <h2>Multiple Egyptian Representations</h2>
+                <p>Unlike decimal representations, Egyptian fractions are not unique! The same fraction can have many different representations.</p>
+                
+                <div class="calculator">
+                    <h4>Find Alternative Decompositions</h4>
+                    <label for="altNum">Numerator: </label>
+                    <input type="number" id="altNum" value="2" min="1">
+                    <label for="altDenom">Denominator: </label>
+                    <input type="number" id="altDenom" value="7" min="2">
+                    <label for="maxTerms">Max terms: </label>
+                    <input type="number" id="maxTerms" value="5" min="2" max="10">
+                    <button onclick="findAlternatives()">Find Alternatives</button>
+                    <div id="altResult"></div>
+                </div>
+                
+                <h3>Identity Rules for Creating Alternatives</h3>
+                <div class="formula-box">
+                    1/n = 1/(n+1) + 1/(n(n+1))<br>
+                    Example: 1/2 = 1/3 + 1/6<br><br>
+                    1/n = 1/(n+k) + k/(n(n+k))<br>
+                    Example: 1/3 = 1/4 + 1/12
+                </div>
+            </div>
+            
+            <!-- Visual Comparison -->
+            <div class="section">
+                <h2>Visual Comparison Chart</h2>
+                <p>Compare Egyptian fraction lengths for different numerators with prime denominators:</p>
+                
+                <div class="calculator">
+                    <h4>Generate Comparison Chart</h4>
+                    <label for="chartPrime">Prime: </label>
+                    <input type="number" id="chartPrime" value="7" min="2" max="100">
+                    <button onclick="generateComparisonChart()">Generate Chart</button>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Data Table -->
+            <div class="section">
+                <h2>Cyclic Permutations in Reptend Primes</h2>
+                <p>For reptend primes, the decimal expansions of k/p are <strong>cyclic permutations</strong> of each other! Let's explore whether this pattern provides insights into Egyptian fraction forms.</p>
+                
+                <div class="calculator">
+                    <h4>Analyze Cyclic Permutation Pattern</h4>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="previousReptendPrime()" style="padding: 10px 20px;">← Previous Reptend Prime</button>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <label for="cyclicPrime">Reptend Prime: </label>
+                            <input type="number" id="cyclicPrime" value="7" min="2" max="1000" style="width: 100px;">
+                        </div>
+                        <button onclick="nextReptendPrime()" style="padding: 10px 20px;">Next Reptend Prime →</button>
+                    </div>
+                    <button onclick="analyzeCyclicPattern()" style="margin-top: 10px; width: 100%;">Analyze Pattern</button>
+                </div>
+                
+                <div id="cyclicResult"></div>
+            </div>
+            
+            <!-- Data Table -->
+            <div class="section">
+                <h2>Egyptian Fraction Table</h2>
+                <p>Systematic exploration of fractions with prime denominators:</p>
+                
+                <div class="calculator">
+                    <h4>Generate Table</h4>
+                    <label for="tablePrime">Prime: </label>
+                    <input type="number" id="tablePrime" value="7" min="2" max="50">
+                    <button onclick="generateTable()">Generate Table</button>
+                </div>
+                
+                <div id="tableContainer"></div>
+            </div>
+            
+            <!-- Python Code Section -->
+            <div class="section">
+                <h2>Python Implementation</h2>
+                <p>Here's the Python code that powers these calculations:</p>
+                
+                <h3>Egyptian Fraction Greedy Algorithm</h3>
+                <pre style="background: #f8f9fa; color: #2d2d2d; padding: 20px; border-radius: 8px; overflow-x: auto; border: 1px solid #ddd;"><code>def greedy_egyptian(num, denom):
+    """
+    Convert fraction num/denom to Egyptian fraction representation.
+    Returns list of denominators for unit fractions.
+    """
+    fractions = []
+    
+    while num > 0:
+        # Find smallest n such that 1/n <= num/denom
+        unit_denom = math.ceil(denom / num)
+        fractions.append(unit_denom)
+        
+        # Subtract 1/unit_denom from num/denom
+        num = num * unit_denom - denom
+        denom = denom * unit_denom
+        
+        # Simplify the remaining fraction
+        g = gcd(num, denom)
+        num //= g
+        denom //= g
+    
+    return fractions</code></pre>
+                
+                <h3>Finding Reptend Cycle</h3>
+                <pre style="background: #f8f9fa; color: #2d2d2d; padding: 20px; border-radius: 8px; overflow-x: auto; border: 1px solid #ddd;"><code>def get_decimal_cycle(prime):
+    """
+    Get the repeating decimal cycle for 1/prime.
+    """
+    remainder = 1
+    seen_remainders = {}
+    cycle_digits = []
+    
+    while True:
+        remainder = (remainder % prime) * 10
+        
+        if remainder in seen_remainders:
+            start = seen_remainders[remainder]
+            return ''.join(cycle_digits[start:])
+        
+        seen_remainders[remainder] = len(cycle_digits)
+        cycle_digits.append(str(remainder // prime))</code></pre>
+                
+                <h3>Checking Cyclic Permutations</h3>
+                <pre style="background: #f8f9fa; color: #2d2d2d; padding: 20px; border-radius: 8px; overflow-x: auto; border: 1px solid #ddd;"><code>def is_cyclic_permutation(str1, str2):
+    """
+    Check if str2 is a cyclic permutation of str1.
+    """
+    return len(str1) == len(str2) and str2 in str1 + str1
+
+def get_shift_amount(base_cycle, perm_cycle):
+    """
+    Find how many positions the cycle has shifted.
+    Returns the shift amount, or -1 if not a cyclic permutation.
+    """
+    if len(base_cycle) != len(perm_cycle):
+        return -1
+    
+    doubled = base_cycle + base_cycle
+    index = doubled.find(perm_cycle)
+    
+    return index if index != -1 else -1</code></pre>
+                
+                <div class="calculator">
+                    <h4>Interactive Code Questions</h4>
+                    <button onclick="showCodeQuestion(1)" style="margin: 5px;">Question 1: Why ceil(denom/num)?</button>
+                    <button onclick="showCodeQuestion(2)" style="margin: 5px;">Question 2: Why simplify with GCD?</button>
+                    <button onclick="showCodeQuestion(3)" style="margin: 5px;">Question 3: Cyclic permutation trick?</button>
+                    <button onclick="showCodeQuestion(4)" style="margin: 5px;">Question 4: Shift vs Egyptian length?</button>
+                    <div id="codeQuestionResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ========== UTILITY FUNCTIONS ==========
+        
+        function isPrime(n) {
+            if (n < 2) return false;
+            if (n === 2) return true;
+            if (n % 2 === 0) return false;
+            for (let i = 3; i * i <= n; i += 2) {
+                if (n % i === 0) return false;
+            }
+            return true;
+        }
+        
+        function gcd(a, b) {
+            while (b !== 0) {
+                let temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a;
+        }
+        
+        function greedyEgyptian(num, denom) {
+            const fractions = [];
+            
+            while (num > 0 && fractions.length < 20) {
+                const unitDenom = Math.ceil(denom / num);
+                fractions.push(unitDenom);
+                
+                num = num * unitDenom - denom;
+                denom = denom * unitDenom;
+                
+                const g = gcd(Math.abs(num), denom);
+                num = num / g;
+                denom = denom / g;
+            }
+            
+            return fractions;
+        }
+        
+        function findCyclePeriod(prime) {
+            let remainder = 1;
+            const seenRemainders = {};
+            let position = 0;
+            
+            while (true) {
+                remainder = (remainder % prime) * 10;
+                position++;
+                
+                if (remainder === 0) return 0;
+                
+                if (remainder in seenRemainders) {
+                    return position - seenRemainders[remainder];
+                }
+                
+                seenRemainders[remainder] = position;
+            }
+        }
+        
+        function getRepeatingCycle(prime) {
+            let remainder = 1;
+            const seenRemainders = {};
+            const cycleDigits = [];
+            
+            while (true) {
+                remainder = (remainder % prime) * 10;
+                
+                if (remainder in seenRemainders) {
+                    const start = seenRemainders[remainder];
+                    return cycleDigits.slice(start).join('');
+                }
+                
+                seenRemainders[remainder] = cycleDigits.length;
+                cycleDigits.push(Math.floor(remainder / prime));
+            }
+        }
+        
+        function isReptendPrime(prime) {
+            if (!isPrime(prime)) return false;
+            const period = findCyclePeriod(prime);
+            return period === prime - 1;
+        }
+        
+        // ========== CALCULATOR FUNCTIONS ==========
+        
+        function calculateBasicEgyptian() {
+            const num = parseInt(document.getElementById('egyptNum').value);
+            const denom = parseInt(document.getElementById('egyptDenom').value);
+            
+            if (num >= denom || num < 1) {
+                alert('Numerator must be between 1 and denominator-1.');
+                return;
+            }
+            
+            const fractions = greedyEgyptian(num, denom);
+            
+            let html = '<div class="result-box">';
+            html += '<h4>Egyptian Fraction Decomposition</h4>';
+            html += '<div style="font-size: 1.3em; margin: 20px 0; color: #667eea;">';
+            html += num + '/' + denom + ' = ';
+            html += fractions.map(f => '1/' + f).join(' + ');
+            html += '</div>';
+            
+            html += '<h4>Step-by-Step Process:</h4>';
+            html += '<div style="font-family: monospace; line-height: 2;">';
+            
+            let currentNum = num;
+            let currentDenom = denom;
+            let step = 1;
+            
+            for (const unitDenom of fractions) {
+                html += '<strong>Step ' + step + ':</strong><br>';
+                html += 'Remaining: ' + currentNum + '/' + currentDenom + ' ≈ ' + (currentNum/currentDenom).toFixed(6) + '<br>';
+                html += 'Subtract: 1/' + unitDenom + ' ≈ ' + (1/unitDenom).toFixed(6) + '<br>';
+                
+                const newNum = currentNum * unitDenom - currentDenom;
+                const newDenom = currentDenom * unitDenom;
+                const g = gcd(Math.abs(newNum), newDenom);
+                
+                currentNum = newNum / g;
+                currentDenom = newDenom / g;
+                
+                if (currentNum > 0) {
+                    html += '→ New remainder: ' + currentNum + '/' + currentDenom + '<br><br>';
+                } else {
+                    html += '→ Complete! ✓<br>';
+                }
+                
+                step++;
+            }
+            
+            html += '</div>';
+            
+            // Visual representation
+            html += '<h4>Visual Bar Representation:</h4>';
+            html += '<div class="fraction-visual">';
+            for (const f of fractions) {
+                const width = (1/f) * 500;
+                html += '<div class="fraction-bar" style="width: ' + width + 'px;">1/' + f + '</div>';
+            }
+            html += '</div>';
+            
+            html += '</div>';
+            
+            document.getElementById('basicResult').innerHTML = html;
+        }
+        
+        function explorePrimeEgyptian() {
+            const num = parseInt(document.getElementById('primeNum').value);
+            const denom = parseInt(document.getElementById('primeDenom').value);
+            
+            if (!isPrime(denom)) {
+                alert('Please enter a prime denominator.');
+                return;
+            }
+            
+            if (num >= denom || num < 1) {
+                alert('Numerator must be between 1 and denominator-1.');
+                return;
+            }
+            
+            const fractions = greedyEgyptian(num, denom);
+            
+            let html = '<div class="result-box">';
+            html += '<h4>Prime Denominator Analysis: ' + num + '/' + denom + '</h4>';
+            
+            html += '<div style="font-size: 1.2em; margin: 15px 0; color: #667eea;">';
+            html += num + '/' + denom + ' = ' + fractions.map(f => '1/' + f).join(' + ');
+            html += '</div>';
+            
+            html += '<table>';
+            html += '<tr><th>Term</th><th>Unit Fraction</th><th>Decimal Value</th><th>Relation to ' + denom + '</th></tr>';
+            
+            for (let i = 0; i < fractions.length; i++) {
+                const f = fractions[i];
+                const decimal = (1/f).toFixed(8);
+                const relation = f % denom === 0 ? 'Multiple of ' + denom : 
+                                gcd(f, denom) > 1 ? 'Shares factor ' + gcd(f, denom) : 
+                                'Coprime to ' + denom;
+                
+                html += '<tr>';
+                html += '<td>' + (i+1) + '</td>';
+                html += '<td>1/' + f + '</td>';
+                html += '<td>' + decimal + '</td>';
+                html += '<td>' + relation + '</td>';
+                html += '</tr>';
+            }
+            
+            html += '</table>';
+            
+            html += '<h4>Properties:</h4>';
+            html += '<ul style="margin-left: 30px; line-height: 2;">';
+            html += '<li>Number of terms: ' + fractions.length + '</li>';
+            html += '<li>Largest denominator: ' + Math.max(...fractions) + '</li>';
+            html += '<li>Smallest denominator: ' + Math.min(...fractions) + '</li>';
+            html += '<li>Sum verification: ' + (fractions.reduce((sum, f) => sum + 1/f, 0)).toFixed(8) + ' ≈ ' + (num/denom).toFixed(8) + '</li>';
+            html += '</ul>';
+            
+            html += '</div>';
+            
+            document.getElementById('primeResult').innerHTML = html;
+        }
+        
+        function analyzeReptendConnection() {
+            const num = parseInt(document.getElementById('reptendNum').value);
+            const prime = parseInt(document.getElementById('reptendPrime').value);
+            
+            if (!isPrime(prime)) {
+                alert('Please enter a prime number.');
+                return;
+            }
+            
+            const isReptend = isReptendPrime(prime);
+            const cycle = getRepeatingCycle(prime);
+            const cycleLength = findCyclePeriod(prime);
+            const fractions = greedyEgyptian(num, prime);
+            
+            let html = '<div class="result-box">';
+            html += '<h4>Reptend Prime Connection Analysis</h4>';
+            
+            html += '<div class="info-box">';
+            html += '<strong>Is ' + prime + ' a reptend prime?</strong> ';
+            html += isReptend ? '<span style="color: green;">Yes ✓</span>' : '<span style="color: red;">No</span>';
+            html += '<br><strong>Cycle length:</strong> ' + cycleLength + (isReptend ? ' (maximum = ' + (prime-1) + ')' : '');
+            html += '</div>';
+            
+            html += '<h4>Decimal Expansion:</h4>';
+            html += '<div style="font-family: monospace; font-size: 1.1em; margin: 15px 0; background: #f5f5f5; padding: 15px; border-radius: 5px;">';
+            html += num + '/' + prime + ' = 0.<span style="background: #ffffcc;">' + cycle.substring(0, Math.min(40, cycle.length)) + '</span>...';
+            html += '</div>';
+            
+            html += '<h4>Egyptian Decomposition:</h4>';
+            html += '<div style="font-family: monospace; font-size: 1.1em; margin: 15px 0; background: #f5f5f5; padding: 15px; border-radius: 5px;">';
+            html += num + '/' + prime + ' = ' + fractions.map(f => '1/' + f).join(' + ');
+            html += '</div>';
+            
+            if (isReptend) {
+                html += '<h4>Reptend Structure Insights:</h4>';
+                html += '<p>Since ' + prime + ' is a reptend prime:</p>';
+                html += '<ul style="margin-left: 30px; line-height: 1.8;">';
+                html += '<li>The decimal has maximum cycle length ' + (prime-1) + '</li>';
+                html += '<li>This means 10 is a primitive root modulo ' + prime + '</li>';
+                html += '<li>The Egyptian fractions provide an alternative view of the same rational number</li>';
+                html += '<li>Each unit fraction contributes a partial sum toward the target value</li>';
+                html += '</ul>';
+            }
+            
+            html += '<h4>Decimal Values of Unit Fractions:</h4>';
+            html += '<table><tr><th>Unit Fraction</th><th>Decimal</th><th>Contribution %</th></tr>';
+            const target = num / prime;
+            for (const f of fractions) {
+                const val = 1 / f;
+                const pct = (val / target * 100).toFixed(2);
+                html += '<tr><td>1/' + f + '</td><td>' + val.toFixed(8) + '</td><td>' + pct + '%</td></tr>';
+            }
+            html += '</table>';
+            
+            html += '</div>';
+            
+            document.getElementById('reptendResult').innerHTML = html;
+        }
+        
+        function findAlternatives() {
+            const num = parseInt(document.getElementById('altNum').value);
+            const denom = parseInt(document.getElementById('altDenom').value);
+            const maxTerms = parseInt(document.getElementById('maxTerms').value);
+            
+            let html = '<div class="result-box">';
+            html += '<h4>Alternative Egyptian Representations for ' + num + '/' + denom + '</h4>';
+            
+            // Method 1: Greedy
+            const greedy = greedyEgyptian(num, denom);
+            html += '<h4>Method 1: Greedy Algorithm</h4>';
+            html += '<div style="font-size: 1.1em; margin: 10px 0; color: #667eea;">';
+            html += num + '/' + denom + ' = ' + greedy.map(f => '1/' + f).join(' + ');
+            html += '<br><span style="font-size: 0.9em; color: #666;">(' + greedy.length + ' terms)</span>';
+            html += '</div>';
+            
+            // Try alternative first terms
+            html += '<h4>Method 2: Alternative Starting Points</h4>';
+            const alternatives = [];
+            
+            for (let firstDenom = Math.ceil(denom / num) + 1; firstDenom <= denom * 2 && alternatives.length < 4; firstDenom++) {
+                if (num * firstDenom > denom) {
+                    const remainNum = num * firstDenom - denom;
+                    const remainDenom = denom * firstDenom;
+                    const g = gcd(remainNum, remainDenom);
+                    const simpNum = remainNum / g;
+                    const simpDenom = remainDenom / g;
+                    
+                    if (simpNum < simpDenom && simpNum > 0) {
+                        const rest = greedyEgyptian(simpNum, simpDenom);
+                        if (rest.length + 1 <= maxTerms) {
+                            alternatives.push([firstDenom, ...rest]);
+                        }
+                    }
+                }
+            }
+            
+            if (alternatives.length > 0) {
+                alternatives.forEach((alt, idx) => {
+                    html += '<div style="font-size: 1.1em; margin: 10px 0;">';
+                    html += 'Alternative ' + (idx + 1) + ': ' + num + '/' + denom + ' = ';
+                    html += alt.map(f => '1/' + f).join(' + ');
+                    html += '<br><span style="font-size: 0.9em; color: #666;">(' + alt.length + ' terms)</span>';
+                    html += '</div>';
+                });
+            } else {
+                html += '<em>No alternatives found within ' + maxTerms + ' terms.</em>';
+            }
+            
+            // Using splitting identity
+            html += '<h4>Method 3: Identity Splitting</h4>';
+            html += '<p>Using the identity: 1/n = 1/(n+1) + 1/(n(n+1))</p>';
+            
+            // Try splitting the first term of greedy
+            if (greedy.length > 0) {
+                const firstTerm = greedy[0];
+                const split1 = firstTerm + 1;
+                const split2 = firstTerm * split1;
+                const newRep = [split1, split2, ...greedy.slice(1)];
+                
+                html += '<div style="font-size: 1.1em; margin: 10px 0;">';
+                html += 'Splitting 1/' + firstTerm + ': ' + num + '/' + denom + ' = ';
+                html += newRep.map(f => '1/' + f).join(' + ');
+                html += '<br><span style="font-size: 0.9em; color: #666;">(' + newRep.length + ' terms)</span>';
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            
+            document.getElementById('altResult').innerHTML = html;
+        }
+        
+        // ========== CHART FUNCTIONS ==========
+        
+        let comparisonChartInstance = null;
+        
+        function generateComparisonChart() {
+            const prime = parseInt(document.getElementById('chartPrime').value);
+            
+            if (!isPrime(prime)) {
+                alert('Please enter a prime number.');
+                return;
+            }
+            
+            const labels = [];
+            const lengths = [];
+            const colors = [];
+            
+            for (let num = 1; num < prime; num++) {
+                const fractions = greedyEgyptian(num, prime);
+                labels.push(num + '/' + prime);
+                lengths.push(fractions.length);
+                colors.push(num % 2 === 0 ? 'rgba(102, 126, 234, 0.8)' : 'rgba(118, 75, 162, 0.8)');
+            }
+            
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            
+            if (comparisonChartInstance) {
+                comparisonChartInstance.destroy();
+            }
+            
+            comparisonChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Number of Terms in Egyptian Fraction',
+                        data: lengths,
+                        backgroundColor: colors,
+                        borderColor: colors.map(c => c.replace('0.8', '1')),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Terms'
+                            },
+                            ticks: {
+                                stepSize: 1
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Fraction'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Egyptian Fraction Lengths for Prime Denominator ' + prime
+                        }
+                    }
+                }
+            });
+        }
+        
+        function generateTable() {
+            const prime = parseInt(document.getElementById('tablePrime').value);
+            
+            if (!isPrime(prime)) {
+                alert('Please enter a prime number.');
+                return;
+            }
+            
+            let html = '<table>';
+            html += '<thead><tr><th>Fraction</th><th>Decimal</th><th>Egyptian Form</th><th>Terms</th></tr></thead>';
+            html += '<tbody>';
+            
+            for (let num = 1; num < prime; num++) {
+                const fractions = greedyEgyptian(num, prime);
+                const decimal = (num / prime).toFixed(6);
+                const egyptian = fractions.map(f => '1/' + f).join(' + ');
+                
+                html += '<tr>';
+                html += '<td><strong>' + num + '/' + prime + '</strong></td>';
+                html += '<td><code>' + decimal + '</code></td>';
+                html += '<td>' + egyptian + '</td>';
+                html += '<td>' + fractions.length + '</td>';
+                html += '</tr>';
+            }
+            
+            html += '</tbody></table>';
+            
+            document.getElementById('tableContainer').innerHTML = html;
+        }
+        
+        // ========== CYCLIC PERMUTATION ANALYSIS ==========
+        
+        // List of reptend primes up to 1000
+        const REPTEND_PRIMES = [7, 17, 19, 23, 29, 47, 59, 61, 97, 109, 113, 131, 149, 167, 179, 181, 193, 223, 229, 233, 257, 263, 269, 313, 337, 367, 379, 383, 389, 419, 433, 461, 487, 491, 499, 503, 509, 541, 571, 577, 593];
+        
+        function getReptendPrimes(max) {
+            const reptends = [];
+            for (let p = 2; p <= max; p++) {
+                if (isPrime(p) && isReptendPrime(p)) {
+                    reptends.push(p);
+                }
+            }
+            return reptends;
+        }
+        
+        function previousReptendPrime() {
+            const current = parseInt(document.getElementById('cyclicPrime').value);
+            let prev = 7; // Default to first reptend prime
+            
+            for (let i = REPTEND_PRIMES.length - 1; i >= 0; i--) {
+                if (REPTEND_PRIMES[i] < current) {
+                    prev = REPTEND_PRIMES[i];
+                    break;
+                }
+            }
+            
+            document.getElementById('cyclicPrime').value = prev;
+            analyzeCyclicPattern();
+        }
+        
+        function nextReptendPrime() {
+            const current = parseInt(document.getElementById('cyclicPrime').value);
+            let next = 7; // Default to first reptend prime
+            
+            for (let i = 0; i < REPTEND_PRIMES.length; i++) {
+                if (REPTEND_PRIMES[i] > current) {
+                    next = REPTEND_PRIMES[i];
+                    break;
+                }
+            }
+            
+            // If we didn't find a larger one in the list, wrap around
+            if (next === 7 && current >= REPTEND_PRIMES[REPTEND_PRIMES.length - 1]) {
+                next = REPTEND_PRIMES[0];
+            }
+            
+            document.getElementById('cyclicPrime').value = next;
+            analyzeCyclicPattern();
+        }
+        
+        function isCyclicPermutation(str1, str2) {
+            return str1.length === str2.length && (str1 + str1).includes(str2);
+        }
+        
+        function getShiftAmount(baseCycle, permCycle) {
+            if (baseCycle.length !== permCycle.length) return -1;
+            const doubled = baseCycle + baseCycle;
+            return doubled.indexOf(permCycle);
+        }
+        
+        function analyzeCyclicPattern() {
+            const prime = parseInt(document.getElementById('cyclicPrime').value);
+            
+            if (!isPrime(prime)) {
+                alert('Please enter a prime number.');
+                return;
+            }
+            
+            const isReptend = isReptendPrime(prime);
+            
+            if (!isReptend) {
+                alert('Prime ' + prime + ' is not a reptend prime. Cyclic permutation property only holds for reptend primes.');
+                return;
+            }
+            
+            const baseCycle = getRepeatingCycle(prime);
+            
+            let html = '<div class="result-box">';
+            html += '<h4>Cyclic Permutation Analysis for Prime ' + prime + '</h4>';
+            
+            html += '<div class="info-box">';
+            html += '<strong>Base cycle for 1/' + prime + ':</strong> <code>' + baseCycle + '</code>';
+            html += '<br><strong>Cycle length:</strong> ' + baseCycle.length + ' (maximum = ' + (prime-1) + ')';
+            html += '</div>';
+            
+            html += '<table>';
+            html += '<thead><tr><th>Fraction</th><th>Decimal Cycle</th><th>Shift Amount</th><th>Egyptian Form</th><th>Terms</th></tr></thead>';
+            html += '<tbody>';
+            
+            const data = [];
+            
+            for (let num = 1; num < prime; num++) {
+                const cycle = getRepeatingCycle(prime);
+                const numCycle = getCycleForFraction(num, prime);
+                const shift = getShiftAmount(baseCycle, numCycle);
+                const fractions = greedyEgyptian(num, prime);
+                
+                data.push({
+                    num: num,
+                    cycle: numCycle,
+                    shift: shift,
+                    fractions: fractions,
+                    length: fractions.length
+                });
+                
+                html += '<tr>';
+                html += '<td><strong>' + num + '/' + prime + '</strong></td>';
+                html += '<td><code>' + numCycle + '</code></td>';
+                html += '<td>' + shift + '</td>';
+                html += '<td style="font-size: 0.9em;">' + fractions.map(f => '1/' + f).join(' + ') + '</td>';
+                html += '<td><strong>' + fractions.length + '</strong></td>';
+                html += '</tr>';
+            }
+            
+            html += '</tbody></table>';
+            
+            // Analysis
+            html += '<h4>Pattern Analysis:</h4>';
+            
+            // Check if there's a correlation between shift and term count
+            const shiftToTerms = {};
+            data.forEach(d => {
+                if (!(d.shift in shiftToTerms)) {
+                    shiftToTerms[d.shift] = [];
+                }
+                shiftToTerms[d.shift].push(d.length);
+            });
+            
+            html += '<h5>Observations:</h5>';
+            html += '<ul style="margin-left: 30px; line-height: 1.8;">';
+            
+            const avgTerms = data.reduce((sum, d) => sum + d.length, 0) / data.length;
+            html += '<li><strong>Average Egyptian terms:</strong> ' + avgTerms.toFixed(2) + '</li>';
+            
+            const minTerms = Math.min(...data.map(d => d.length));
+            const maxTerms = Math.max(...data.map(d => d.length));
+            html += '<li><strong>Range of terms:</strong> ' + minTerms + ' to ' + maxTerms + '</li>';
+            
+            // Check if shift correlates with complexity
+            const shifts = Object.keys(shiftToTerms).map(Number).sort((a,b) => a-b);
+            const avgByShift = shifts.map(s => {
+                const terms = shiftToTerms[s];
+                return terms.reduce((a,b) => a+b, 0) / terms.length;
+            });
+            
+            const correlation = avgByShift.every((v, i, arr) => i === 0 || v >= arr[i-1]) ? 'increasing' :
+                               avgByShift.every((v, i, arr) => i === 0 || v <= arr[i-1]) ? 'decreasing' : 'no clear pattern';
+            
+            html += '<li><strong>Shift vs complexity:</strong> ' + correlation + '</li>';
+            
+            html += '</ul>';
+            
+            html += '<h5>Key Insight:</h5>';
+            html += '<div class="info-box">';
+            html += '<p>For reptend prime ' + prime + ', all decimal expansions k/' + prime + ' are cyclic permutations of the base cycle. ';
+            html += 'However, the <strong>Egyptian fraction representation does not directly correlate with the shift amount</strong>. ';
+            html += 'This suggests that:</p>';
+            html += '<ul style="margin-left: 20px;">';
+            html += '<li>The greedy algorithm is sensitive to the decimal value, not the permutation structure</li>';
+            html += '<li>Fractions with similar decimal values (close shifts) may have very different Egyptian forms</li>';
+            html += '<li>The shortest Egyptian form depends on the specific arithmetic properties of the numerator, not just the permutation</li>';
+            html += '</ul>';
+            html += '</div>';
+            
+            html += '</div>';
+            
+            document.getElementById('cyclicResult').innerHTML = html;
+        }
+        
+        function getCycleForFraction(num, prime) {
+            // Get the cycle for num/prime
+            let remainder = num;
+            const seenRemainders = {};
+            const cycleDigits = [];
+            
+            while (true) {
+                remainder = (remainder % prime) * 10;
+                
+                if (remainder in seenRemainders) {
+                    const start = seenRemainders[remainder];
+                    return cycleDigits.slice(start).join('');
+                }
+                
+                seenRemainders[remainder] = cycleDigits.length;
+                cycleDigits.push(Math.floor(remainder / prime));
+            }
+        }
+        
+        // ========== CODE QUESTIONS ==========
+        
+        function showCodeQuestion(questionNum) {
+            let html = '<div class="result-box" style="margin-top: 20px;">';
+            
+            if (questionNum === 1) {
+                html += '<h4>Question 1: Why use ceil(denom / num)?</h4>';
+                html += '<button onclick="revealAnswer(1)" style="margin: 10px 0;">Reveal Answer</button>';
+                html += '<div id="answer1" style="display: none;">';
+                html += '<p><strong>Answer:</strong> We need to find the largest unit fraction 1/n that is ≤ num/denom.</p>';
+                html += '<p>Rearranging: 1/n ≤ num/denom means n ≥ denom/num</p>';
+                html += '<p>The smallest integer n satisfying this is ceil(denom/num).</p>';
+                html += '<p><strong>Example:</strong> For 3/7:</p>';
+                html += '<ul style="margin-left: 30px;">';
+                html += '<li>denom/num = 7/3 ≈ 2.333</li>';
+                html += '<li>ceil(7/3) = 3</li>';
+                html += '<li>So 1/3 is the largest unit fraction ≤ 3/7</li>';
+                html += '<li>Indeed: 1/3 ≈ 0.333 and 3/7 ≈ 0.428 ✓</li>';
+                html += '</ul>';
+                html += '</div>';
+            } else if (questionNum === 2) {
+                html += '<h4>Question 2: Why simplify with GCD after each step?</h4>';
+                html += '<button onclick="revealAnswer(2)" style="margin: 10px 0;">Reveal Answer</button>';
+                html += '<div id="answer2" style="display: none;">';
+                html += '<p><strong>Answer:</strong> After subtracting a unit fraction, the numerator and denominator can become very large. Simplifying prevents overflow and keeps numbers manageable.</p>';
+                html += '<p><strong>Example:</strong> Computing 3/7 - 1/3:</p>';
+                html += '<ul style="margin-left: 30px;">';
+                html += '<li>3/7 - 1/3 = (3×3 - 7×1)/(7×3) = (9-7)/21 = 2/21</li>';
+                html += '<li>Without simplification, numbers grow exponentially</li>';
+                html += '<li>GCD(2, 21) = 1, so already simplified</li>';
+                html += '<li>But for 4/7 - 1/2 = 8/14 - 7/14 = 1/14</li>';
+                html += '<li>Without GCD: numerator=1, denominator=14 (already simple)</li>';
+                html += '<li>With larger fractions, simplification is crucial!</li>';
+                html += '</ul>';
+                html += '</div>';
+            } else if (questionNum === 3) {
+                html += '<h4>Question 3: How does the cyclic permutation string trick work?</h4>';
+                html += '<button onclick="revealAnswer(3)" style="margin: 10px 0;">Reveal Answer</button>';
+                html += '<div id="answer3" style="display: none;">';
+                html += '<p><strong>Answer:</strong> To check if string B is a cyclic permutation of string A, we use: <code>B in A+A</code></p>';
+                html += '<p><strong>Why it works:</strong></p>';
+                html += '<ul style="margin-left: 30px;">';
+                html += '<li>If B is a cyclic rotation of A, it appears somewhere in A concatenated with itself</li>';
+                html += '<li><strong>Example:</strong> A = "142857", B = "428571"</li>';
+                html += '<li>A+A = "142857142857"</li>';
+                html += '<li>B appears starting at index 2: "14<strong>428571</strong>42857" ✓</li>';
+                html += '<li>The index tells us the shift amount!</li>';
+                html += '</ul>';
+                html += '<p><strong>Visual proof:</strong></p>';
+                html += '<pre style="background: #f5f5f5; padding: 10px; border-radius: 5px;">' +
+                        'A = 142857\n' +
+                        'B = 428571 (shift by 2)\n' +
+                        '\n' +
+                        'A+A = 142857|142857\n' +
+                        '        ^^^^^^\n' +
+                        '        428571 found at position 2!</pre>';
+                html += '</div>';
+            } else if (questionNum === 4) {
+                html += '<h4>Question 4: Does the shift amount predict Egyptian fraction complexity?</h4>';
+                html += '<button onclick="revealAnswer(4)" style="margin: 10px 0;">Reveal Answer</button>';
+                html += '<div id="answer4" style="display: none;">';
+                html += '<p><strong>Answer:</strong> Surprisingly, <strong>NO</strong> – the shift amount does not reliably predict the number of terms in the Egyptian fraction!</p>';
+                html += '<p><strong>For prime 7:</strong></p>';
+                html += '<table style="margin: 15px 0;">';
+                html += '<tr><th>k/7</th><th>Decimal</th><th>Shift</th><th>Egyptian Terms</th></tr>';
+                html += '<tr><td>1/7</td><td>0.142857...</td><td>0</td><td>1 term (trivial)</td></tr>';
+                html += '<tr><td>2/7</td><td>0.285714...</td><td>1</td><td>2 terms</td></tr>';
+                html += '<tr><td>3/7</td><td>0.428571...</td><td>2</td><td>3 terms</td></tr>';
+                html += '<tr><td>4/7</td><td>0.571428...</td><td>3</td><td>2 terms</td></tr>';
+                html += '<tr><td>5/7</td><td>0.714285...</td><td>4</td><td>3 terms</td></tr>';
+                html += '<tr><td>6/7</td><td>0.857142...</td><td>5</td><td>3 terms</td></tr>';
+                html += '</table>';
+                html += '<p><strong>Key Insight:</strong></p>';
+                html += '<ul style="margin-left: 30px;">';
+                html += '<li>The greedy algorithm depends on the <em>magnitude</em> of the fraction, not its permutation structure</li>';
+                html += '<li>2/7 (shift=1) has 2 terms, but 4/7 (shift=3) also has 2 terms</li>';
+                html += '<li>This shows the Egyptian form is sensitive to <em>arithmetic properties</em>, not <em>cyclic structure</em></li>';
+                html += '<li>However, there might be other algorithms that exploit the cyclic structure for optimization!</li>';
+                html += '</ul>';
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            
+            document.getElementById('codeQuestionResult').innerHTML = html;
+        }
+        
+        function revealAnswer(questionNum) {
+            document.getElementById('answer' + questionNum).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
